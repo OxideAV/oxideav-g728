@@ -63,17 +63,17 @@
 //! adaptation frame. The caller is expected to:
 //!
 //! 1. Push every decoded-speech vector through
-//!    [`Self::push_decoded_vector`] after the synthesis filter
+//!    [`PitchPostfilterCoeff::push_decoded_vector`] after the synthesis filter
 //!    produces it — this keeps the `sd(−239..5)` buffer synced with
 //!    the output stream.
 //! 2. At the third vector of each frame (the same vector
 //!    [`PitchSearch::extract`](crate::pitch_search::PitchSearch::extract)
-//!    runs on), call [`Self::compute_coefficients`] with the extracted
+//!    runs on), call [`PitchPostfilterCoeff::compute_coefficients`] with the extracted
 //!    pitch period to obtain `(g_l, b)` for the next adaptation cycle.
 //!
 //! ## Cold start
 //!
-//! [`Self::new`] initialises the `sd` buffer to zero. Until enough
+//! [`PitchPostfilterCoeff::new`] initialises the `sd` buffer to zero. Until enough
 //! vectors have been pushed to fill the analysis window, the
 //! correlation sums in eq. 4-12 will compute against the zero
 //! prefix, producing `β = 0` (zero numerator over zero denominator —

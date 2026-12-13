@@ -5,7 +5,7 @@
 //! The weighting filter `W(z) = Q̃(z/γ₁) / Q̃(z/γ₂)` (eq. 3-4a) is
 //! computed from the order-10 LPC predictor `q_i` that the
 //! coefficient calculator (block 38) consumes via
-//! [`WeightingFilterCoeff::from_lpc`]. §3.3 of the Recommendation
+//! `WeightingFilterCoeff::from_lpc`. §3.3 of the Recommendation
 //! lays the upstream chain that feeds block 38 with that `q_i`:
 //!
 //! 1. **Block 36 — hybrid window on input speech.** A 60-sample

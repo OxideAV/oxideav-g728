@@ -19,7 +19,7 @@
 //! softening table of Annex I Appendix I.I, 1999-05.) The
 //! cross-check between the Annex A float column and the Annex A
 //! integer column (the prose lists both) provides an in-repo guard
-//! against typos: the [`tests`] module asserts every float-equivalent
+//! against typos: the `tests` module asserts every float-equivalent
 //! is within one Q15 quantum (1 / 32 768) of the printed float value.
 
 use crate::consts::{IDIM, LPC, LPCLG, LPCW, NCWD, NG};

@@ -955,7 +955,7 @@ impl Decoder {
     ///
     /// One lost 10-bit channel index = one call. Erasures are
     /// per-adaptation-cycle (`FESIZE = 1` semantics — §I.5.1 allows
-    /// "FEs [of] any multiple of 2.5 msec"): a lost 2.5 ms cycle is
+    /// "FEs \[of\] any multiple of 2.5 msec"): a lost 2.5 ms cycle is
     /// four consecutive calls, a lost 10 ms frame sixteen. Concealment
     /// should start at an adaptation-cycle boundary and cover whole
     /// cycles; the decoder stays well-defined on misaligned calls but

@@ -35,7 +35,7 @@
 //! i.e. the predicted log-gain `δ̂(n)` plus two "correction terms":
 //!
 //! 1. `20·log10|g_i|` — the dB value of the chosen gain level
-//!    ([`GAIN_LOG_DB`], block 93). Only the four distinct magnitudes
+//!    (`GAIN_LOG_DB`, block 93). Only the four distinct magnitudes
 //!    `|GQ[i]|` exist, so this is an 8-entry table indexed by the gain
 //!    codebook index (the two signs share a magnitude).
 //! 2. `10·log10·P[y_j]` — the dB value of the chosen shape codevector's
@@ -51,7 +51,7 @@
 //! of the power of the best shape codevector" — carry the factor 10.
 //! The missing `10` in the printed G-14 is a typesetting slip; this
 //! module follows the prose-consistent factor 10. The per-test
-//! [`tests::reformulation_matches_direct_log`] proves the factor-10 form
+//! `tests::reformulation_matches_direct_log` proves the factor-10 form
 //! reproduces the direct `10·log10·P[e(n)]−32` value bit-for-bit (to
 //! float tolerance), which the factor-1 form does not.
 //!
@@ -93,8 +93,8 @@ pub const DELTA_FLOOR_DB: f64 = -GOFF;
 /// gain levels and their sign mirrors), so entries `i` and `i+4` are
 /// equal. The table is derived from the transcribed [`GQ`] levels via
 /// the eq. G-13 / G-14 correction term `20·log10|g_i|`; the per-test
-/// [`tests::gain_log_db_is_sign_symmetric`] proves the magnitude
-/// symmetry and [`tests::gain_log_db_adjacent_levels_differ_by_ratio`]
+/// `tests::gain_log_db_is_sign_symmetric` proves the magnitude
+/// symmetry and `tests::gain_log_db_adjacent_levels_differ_by_ratio`
 /// cross-checks the `7/4` inter-level ratio against the spec footnote.
 #[must_use]
 pub fn gain_log_db() -> [f64; NG] {
@@ -113,12 +113,12 @@ pub fn gain_log_db() -> [f64; NG] {
 /// by the vector dimension (`P[y_j] = E_j / IDIM = Y_ENERGY[j]·DIMINV`,
 /// per the §G.2.1 definition of `P[x]`). Derived from the precomputed
 /// [`Y_ENERGY`] shape-energy table; the per-test
-/// [`tests::shape_log_db_matches_power_of_codevector`] cross-checks each
+/// `tests::shape_log_db_matches_power_of_codevector` cross-checks each
 /// entry against a direct `10·log10((1/IDIM)·Σ_k y_j(k)²)` computation.
 ///
 /// No shape codevector is the zero vector (the codebook has unit-ish
 /// energy rows), so `P[y_j] > 0` and the logarithm is always finite; the
-/// per-test [`tests::shape_log_db_all_finite`] enforces this.
+/// per-test `tests::shape_log_db_all_finite` enforces this.
 #[must_use]
 pub fn shape_log_db() -> [f64; NCWD] {
     let mut out = [0.0f64; NCWD];

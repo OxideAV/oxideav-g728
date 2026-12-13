@@ -73,8 +73,8 @@
 //! convention of every backward-adaptive predictor in the codec and is
 //! what makes the filter's perceptual response evolve smoothly across
 //! frames. The caller (the encoder) drives the coefficient swap; this
-//! module just exposes [`set_coefficients`] and leaves
-//! [`filter_vector`] to consume the current state.
+//! module just exposes `set_coefficients` and leaves
+//! `filter_vector` to consume the current state.
 
 use crate::consts::{IDIM, LPCW};
 use crate::weighting_filter_coeff::WeightingFilterCoeff;
