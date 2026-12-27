@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.0.10](https://github.com/OxideAV/oxideav-g728/compare/v0.0.9...v0.0.10) - 2026-12-27
+
+### Other
+
+- Require oxideav-core 0.3
+
 ## [0.0.9](https://github.com/OxideAV/oxideav-g728/compare/v0.0.8...v0.0.9) - 2026-12-13
 
 ### Other
